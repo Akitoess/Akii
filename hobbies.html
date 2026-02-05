@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKI - Hobbies</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Specific styles for hobbies page */
+        .hobbies-container {
+            width: 100%;
+            max-width: 1200px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: white;
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            font-family: 'Fredoka', sans-serif;
+            text-align: center;
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            width: 100%;
+        }
+
+        .hobby-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .hobby-icon {
+            font-size: 3rem;
+            color: var(--header-blue);
+            margin-bottom: 1rem;
+            background-color: #f0f8ff;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hobby-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .hobby-desc {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .hobby-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background-color: var(--grass-green);
+        }
+    </style>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="cloud cloud-1 floating-cloud"></div>
+        <div class="cloud cloud-2 floating-cloud"></div>
+        <div class="cloud cloud-3 floating-cloud"></div>
+        <div class="cloud cloud-4 floating-cloud"></div>
+        <div class="cloud cloud-bottom-left"></div>
+        <div class="cloud cloud-bottom-right"></div>
+        <div class="cloud cloud-top-right floating-cloud"></div>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <div class="user-profile">
+                <div class="avatar-circle">
+                    <img src="AKI.jpg" alt="Profile" onerror="this.src='https://via.placeholder.com/50'">
+                </div>
+                <div class="dropdown-arrow">
+                    <i class="fa-solid fa-caret-down"></i>
+                </div>
+                <!-- Profile Dropdown Menu -->
+                <div class="profile-dropdown-menu">
+                    <div class="dropdown-header">
+                        <span class="user-name">AKI</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <ul class="dropdown-links">
+                        <li><a href="#"><i class="fa-solid fa-user"></i> My Profile</a></li>
+                        <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="hamburger-container">
+                <div class="hamburger-menu">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <span class="mobile-logo-text">AKI</span>
+            </div>
+        </div>
+        
+        <nav class="main-nav">
+            <a href="hobbies.html" class="nav-link active">Hobbies</a>
+            <a href="index.html" class="nav-link">Home</a>
+            
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <span class="logo-text">AKI</span>
+                </div>
+            </div>
+
+            <a href="about.html" class="nav-link">About</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+        </nav>
+
+        <div class="header-right">
+            <!-- Right side empty for balance or future use -->
+        </div>
+    </header>
+
+    <main>
+        <div class="hobbies-container">
+            <h1 class="page-title">MY HOBBIES</h1>
+            
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="hobby-title">Digital Art</h3>
+                    <p class="hobby-desc">I love creating digital illustrations and exploring different art styles. It helps me express my creativity and relax.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fa-solid fa-music"></i>
+                    </div>
+                    <h3 class="hobby-title">Listening to Music</h3>
+                    <p class="hobby-desc">Music is a big part of my life. I enjoy discovering new genres and artists, and it always sets the mood for my day.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fa-solid fa-book-open"></i>
+                    </div>
+                    <h3 class="hobby-title">Reading</h3>
+                    <p class="hobby-desc">Getting lost in a good book is one of my favorite things to do. I enjoy fiction, fantasy, and sometimes non-fiction.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fa-solid fa-camera"></i>
+                    </div>
+                    <h3 class="hobby-title">Photography</h3>
+                    <p class="hobby-desc">Capturing moments and beautiful sceneries is something I cherish. I like taking photos of nature and my friends.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+                    <h3 class="hobby-title">Gaming</h3>
+                    <p class="hobby-desc">I play video games to unwind and have fun with friends. It challenges my problem-solving skills and reflexes.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-icon">
+                        <i class="fa-solid fa-film"></i>
+                    </div>
+                    <h3 class="hobby-title">Watching Movies</h3>
+                    <p class="hobby-desc">I enjoy watching movies and series, especially anime and sci-fi. It's a great way to be entertained and inspired.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-sidebar">
+            <div class="vertical-line"></div>
+            <a href="https://x.com" class="social-icon twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://instagram.com" class="social-icon instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com" class="social-icon facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+    </main>
+
+    <!-- Side Tab (Sidebar) -->
+    <div class="side-tab-overlay"></div>
+    <div class="side-tab">
+        <div class="side-tab-header">
+            <h3>Menu</h3>
+            <div class="close-side-tab">
+                <i class="fa-solid fa-times"></i>
+            </div>
+        </div>
+        <div class="side-tab-content">
+            <a href="index.html" class="side-link"><i class="fa-solid fa-home"></i> Home</a>
+            <a href="about.html" class="side-link"><i class="fa-solid fa-user"></i> About</a>
+            <a href="hobbies.html" class="side-link"><i class="fa-solid fa-gamepad"></i> Hobbies</a>
+            <a href="gallery.html" class="side-link"><i class="fa-solid fa-images"></i> Gallery</a>
+            <div class="side-divider"></div>
+            <a href="contact.html" class="side-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

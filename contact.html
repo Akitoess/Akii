@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKI - Contact</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* Specific styles for contact page */
+        .contact-container {
+            width: 100%;
+            max-width: 1000px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 4rem;
+            font-weight: 900;
+            letter-spacing: 5px;
+            color: white;
+            text-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            font-family: 'Fredoka', sans-serif;
+            text-align: center;
+        }
+
+        .contact-card {
+            background-color: white;
+            border-radius: 20px;
+            padding: 3rem;
+            width: 100%;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            gap: 3rem;
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background-color: var(--logo-yellow);
+        }
+
+        .contact-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-form-container {
+            flex: 1.5;
+        }
+
+        .contact-subtitle {
+            font-size: 1.8rem;
+            color: var(--header-blue);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .contact-text {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.1rem;
+            color: #444;
+        }
+
+        .info-icon {
+            width: 40px;
+            height: 40px;
+            background-color: #f0f8ff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--header-blue);
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--header-blue);
+        }
+
+        .form-textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--header-blue);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+            font-family: 'Fredoka', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--logo-yellow);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .contact-card {
+                flex-direction: column;
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-elements">
+        <div class="cloud cloud-1 floating-cloud"></div>
+        <div class="cloud cloud-2 floating-cloud"></div>
+        <div class="cloud cloud-3 floating-cloud"></div>
+        <div class="cloud cloud-4 floating-cloud"></div>
+        <div class="cloud cloud-bottom-left"></div>
+        <div class="cloud cloud-bottom-right"></div>
+        <div class="cloud cloud-top-right floating-cloud"></div>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <div class="user-profile">
+                <div class="avatar-circle">
+                    <img src="AKI.jpg" alt="Profile" onerror="this.src='https://via.placeholder.com/50'">
+                </div>
+                <div class="dropdown-arrow">
+                    <i class="fa-solid fa-caret-down"></i>
+                </div>
+                <!-- Profile Dropdown Menu -->
+                <div class="profile-dropdown-menu">
+                    <div class="dropdown-header">
+                        <span class="user-name">AKI</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                    <ul class="dropdown-links">
+                        <li><a href="#"><i class="fa-solid fa-user"></i> My Profile</a></li>
+                        <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+                        <li class="divider"></li>
+                        <li><a href="#" class="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="hamburger-container">
+                <div class="hamburger-menu">
+                    <i class="fa-solid fa-bars"></i>
+                </div>
+                <span class="mobile-logo-text">AKI</span>
+            </div>
+        </div>
+        
+        <nav class="main-nav">
+            <a href="hobbies.html" class="nav-link">Hobbies</a>
+            <a href="index.html" class="nav-link">Home</a>
+            
+            <div class="logo-container">
+                <div class="logo-circle">
+                    <span class="logo-text">AKI</span>
+                </div>
+            </div>
+
+            <a href="about.html" class="nav-link">About</a>
+            <a href="gallery.html" class="nav-link">Gallery</a>
+        </nav>
+
+        <div class="header-right">
+            <!-- Right side empty for balance or future use -->
+        </div>
+    </header>
+
+    <main>
+        <div class="contact-container">
+            <h1 class="page-title">CONTACT ME</h1>
+            
+            <div class="contact-card">
+                <div class="contact-info">
+                    <h2 class="contact-subtitle">Get in Touch</h2>
+                    <p class="contact-text">
+                        I'd love to hear from you! Whether you have a question, a project idea, or just want to say hi, feel free to drop me a message.
+                    </p>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <span>akizia.caliwan@example.com</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <span>Calamba City, Laguna</span>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span>Canossa Academy</span>
+                    </div>
+
+                    <div style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 1rem; color: #333;">Follow Me</h3>
+                        <div style="display: flex; gap: 1rem;">
+                            <a href="https://x.com" class="social-icon twitter" style="position: static; transform: none; background-color: var(--grass-green); border: none;"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://instagram.com" class="social-icon instagram" style="position: static; transform: none; background-color: var(--grass-green); border: none;"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://facebook.com" class="social-icon facebook" style="position: static; transform: none; background-color: var(--grass-green); border: none;"><i class="fa-brands fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form-container">
+                    <h2 class="contact-subtitle">Send a Message</h2>
+                    <form onsubmit="event.preventDefault(); alert('Message sent! (This is a demo)');">
+                        <div class="form-group">
+                            <label class="form-label">Name</label>
+                            <input type="text" class="form-input" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-input" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-textarea" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            Send Message <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="social-sidebar">
+            <div class="vertical-line"></div>
+            <a href="https://x.com" class="social-icon twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://instagram.com" class="social-icon instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://facebook.com" class="social-icon facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        </div>
+    </main>
+
+    <!-- Side Tab (Sidebar) -->
+    <div class="side-tab-overlay"></div>
+    <div class="side-tab">
+        <div class="side-tab-header">
+            <h3>Menu</h3>
+            <div class="close-side-tab">
+                <i class="fa-solid fa-times"></i>
+            </div>
+        </div>
+        <div class="side-tab-content">
+            <a href="index.html" class="side-link"><i class="fa-solid fa-home"></i> Home</a>
+            <a href="about.html" class="side-link"><i class="fa-solid fa-user"></i> About</a>
+            <a href="hobbies.html" class="side-link"><i class="fa-solid fa-gamepad"></i> Hobbies</a>
+            <a href="gallery.html" class="side-link"><i class="fa-solid fa-images"></i> Gallery</a>
+            <div class="side-divider"></div>
+            <a href="contact.html" class="side-link"><i class="fa-solid fa-envelope"></i> Contact</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

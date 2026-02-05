@@ -1,0 +1,777 @@
+:root {
+    --bg-blue: #94D6F1;
+    --header-blue: #72B9D9;
+    --logo-yellow: #FFD93D;
+    --text-white: #FFFFFF;
+    --grass-green: #B5E57C;
+    --grass-dark: #9CD26A;
+    --font-main: 'Fredoka', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-blue);
+    font-family: var(--font-main);
+    color: var(--text-white);
+    overflow-x: hidden;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header */
+header {
+    display: flex; /* Changed from grid to flex for better control with absolute center */
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 80px;
+    background-color: var(--header-blue);
+    position: relative;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    /* Ensure it doesn't overlap center if screen is small (handled by media query usually) */
+    z-index: 101; /* Keep above nav if needed */
+}
+
+.header-right {
+    /* Empty but kept for structure if needed later */
+}
+
+.hamburger-menu {
+    font-size: 1.8rem;
+    cursor: pointer;
+    display: block; /* Visible on desktop as per request */
+    color: rgba(255, 255, 255, 0.7); /* Slightly transparent white */
+    transition: color 0.3s;
+}
+
+.hamburger-menu:hover {
+    color: white;
+}
+
+.main-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    position: absolute; /* Absolute centering */
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-white);
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-family: 'Fredoka', cursive; /* Use cursive variant if available or fallback */
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.nav-link:hover {
+    transform: scale(1.1);
+    color: var(--logo-yellow);
+}
+
+.nav-link.active {
+    color: var(--logo-yellow);
+}
+
+.logo-container {
+    position: relative;
+    width: 120px;
+    height: 0; /* Don't take up height in flow to avoid pushing header height */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.logo-circle {
+    background-color: var(--logo-yellow);
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 40px; /* Push it down to hang over */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.logo-text {
+    font-size: 3rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 3px 3px 0px rgba(0,0,0,0.1);
+    letter-spacing: 2px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative; /* For dropdown positioning */
+    cursor: pointer;
+}
+
+.avatar-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid var(--logo-yellow);
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dropdown-arrow {
+    color: var(--logo-yellow);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+/* Profile Dropdown Styles */
+.profile-dropdown-menu {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    width: 220px;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease-out;
+}
+
+.profile-dropdown-menu.active {
+    display: flex;
+}
+
+.dropdown-header {
+    background-color: var(--header-blue);
+    padding: 15px;
+    color: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.user-role {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+.dropdown-links {
+    list-style: none;
+    padding: 5px 0;
+}
+
+.dropdown-links li a {
+    display: block;
+    padding: 10px 20px;
+    color: #333;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.dropdown-links li a:hover {
+    background-color: #f0f0f0;
+    color: var(--header-blue);
+}
+
+.dropdown-links .divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 5px 0;
+}
+
+.dropdown-links .logout {
+    color: #ff6b6b;
+}
+
+.dropdown-links .logout:hover {
+    background-color: #fff0f0;
+    color: #e65252;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Side Tab Styles */
+.side-tab-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 998;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.side-tab-overlay.active {
+    display: block;
+    opacity: 1;
+}
+
+.side-tab {
+    position: fixed;
+    top: 0;
+    left: -300px;
+    width: 280px;
+    height: 100vh;
+    background-color: white;
+    z-index: 999;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.side-tab.active {
+    left: 0;
+}
+
+.side-tab-header {
+    background-color: var(--header-blue);
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.side-tab-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-family: var(--font-main);
+}
+
+.close-side-tab {
+    cursor: pointer;
+    font-size: 1.5rem;
+    transition: transform 0.3s;
+}
+
+.close-side-tab:hover {
+    transform: rotate(90deg);
+}
+
+.side-tab-content {
+    padding: 20px 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.side-link {
+    display: flex;
+    align-items: center;
+    padding: 15px 25px;
+    color: #444;
+    text-decoration: none;
+    font-size: 1.1rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    border-left: 4px solid transparent;
+}
+
+.side-link i {
+    width: 30px;
+    color: var(--header-blue);
+}
+
+.side-link:hover {
+    background-color: #f5f5f5;
+    border-left-color: var(--logo-yellow);
+    color: var(--header-blue);
+}
+
+.side-divider {
+    height: 1px;
+    background-color: #eee;
+    margin: 10px 25px;
+}
+
+
+/* Main Layout */
+main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.left-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.illustration-circle {
+    width: 500px;
+    height: 500px;
+    background-color: var(--grass-green);
+    border-radius: 50%;
+    border: 8px solid white;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    background-image: repeating-linear-gradient(
+        45deg,
+        var(--grass-green),
+        var(--grass-green) 20px,
+        var(--grass-dark) 20px,
+        var(--grass-dark) 22px
+    );
+}
+
+.inner-cloud {
+    background: white;
+    position: absolute;
+    border-radius: 50px;
+    opacity: 0.9;
+}
+
+.inner-cloud-1 {
+    width: 150px;
+    height: 60px;
+    top: 50px;
+    left: -20px;
+}
+
+.inner-cloud-2 {
+    width: 180px;
+    height: 70px;
+    top: 100px;
+    right: -40px;
+}
+
+.character-container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 150px; /* Adjust based on image */
+    height: 150px; /* Ensure height is defined for better centering */
+    cursor: grab; /* Cursor indicates draggable */
+    /* Center anchor point */
+    transform: translate(-50%, -50%);
+    /* Animation removed for JS control */
+    user-select: none; /* Prevent selection while dragging */
+}
+
+.character-container:active {
+    cursor: grabbing;
+}
+
+.character-img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.2s ease;
+}
+
+/* New animations for Chii 3 */
+@keyframes wander {
+    0% {
+        transform: translate(-50%, 0) rotate(0deg);
+    }
+    25% {
+        transform: translate(-30%, -30px) rotate(5deg);
+    }
+    50% {
+        transform: translate(-60%, -50px) rotate(-3deg);
+    }
+    75% {
+        transform: translate(-40%, -20px) rotate(3deg);
+    }
+    100% {
+        transform: translate(-50%, -10px) rotate(0deg);
+    }
+}
+
+/* Interactive click animation */
+.character-container.jump-active {
+    animation: jump-spin 0.8s ease-out !important;
+}
+
+@keyframes jump-spin {
+    0% { transform: translate(-50%, 0) scale(1); }
+    40% { transform: translate(-50%, -100px) scale(1.1) rotate(180deg); }
+    60% { transform: translate(-50%, -100px) scale(1.1) rotate(270deg); }
+    100% { transform: translate(-50%, 0) scale(1) rotate(360deg); }
+}
+
+.character-container:hover .character-img {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 10px rgba(255,255,255,0.8));
+}
+
+.right-section {
+    flex: 1;
+    padding: 0 4rem;
+    text-align: center; /* Center text by default as per design */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+}
+
+.info-title {
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 0.5rem;
+    text-shadow: 4px 4px 0px rgba(0,0,0,0.1);
+    font-family: 'Fredoka', sans-serif;
+}
+
+.info-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin-bottom: 2rem;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+}
+
+.line {
+    flex: 1;
+    height: 2px;
+    background: white;
+    margin: 0 10px;
+    max-width: 400px;
+}
+
+.info-card {
+    background-color: var(--grass-green);
+    border-radius: 20px;
+    padding: 2rem;
+    width: 100%;
+    max-width: 700px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.info-details {
+    width: 100%;
+    margin-bottom: 2rem;
+    text-align: left; /* Align details left */
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    font-size: 1.2rem;
+}
+
+.role-row {
+    justify-content: flex-start;
+}
+
+.label {
+    font-weight: 700;
+    margin-right: 10px;
+}
+
+.value {
+    font-weight: 400;
+}
+
+.spacer {
+    flex: 1;
+}
+
+.description {
+    font-size: 1.3rem;
+    line-height: 1.8;
+    max-width: 600px;
+    text-align: center;
+    margin: 0 auto; /* Center the text block within the card if needed */
+}
+
+/* Social Sidebar */
+.social-sidebar {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.vertical-line {
+    position: absolute;
+    top: -50px; /* Extend upwards */
+    bottom: -50px; /* Extend downwards */
+    width: 2px;
+    background-color: white;
+    z-index: 0;
+}
+
+.social-icon {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(255, 255, 255, 0.3); /* Semi-transparent */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    font-size: 1.2rem;
+    z-index: 1;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.social-icon:hover {
+    background-color: white;
+    color: var(--grass-green);
+    transform: scale(1.1);
+}
+
+.social-icon.facebook { background-color: var(--grass-green); border: 2px solid white; }
+.social-icon.instagram { background-color: var(--grass-green); border: 2px solid white; }
+.social-icon.twitter { background-color: var(--grass-green); border: 2px solid white; }
+
+
+/* Background Clouds */
+.background-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.cloud {
+    background: white;
+    border-radius: 50px;
+    position: absolute;
+    opacity: 0.8;
+}
+
+.cloud::after, .cloud::before {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+/* Cloud shapes */
+.cloud-1 {
+    width: 200px; height: 80px;
+    top: 20%;
+    left: -200px; /* Start off-screen */
+    animation: drift 35s infinite linear;
+    animation-delay: -10s; /* Start mid-screen */
+}
+.cloud-1::after { width: 100px; height: 100px; top: -50px; left: 30px; }
+.cloud-1::before { width: 80px; height: 80px; top: -30px; right: 30px; }
+
+.cloud-2 {
+    width: 300px; height: 100px;
+    bottom: 10%;
+    left: -300px;
+    animation: drift 45s infinite linear;
+    animation-delay: -25s;
+}
+.cloud-2::after { width: 150px; height: 150px; top: -70px; left: 50px; }
+.cloud-2::before { width: 120px; height: 120px; top: -50px; right: 50px; }
+
+.cloud-bottom-left {
+    width: 300px; height: 100px;
+    bottom: -40px;
+    left: -350px;
+    animation: drift 50s infinite linear;
+    animation-delay: -5s;
+}
+.cloud-bottom-left::after { width: 150px; height: 150px; top: -60px; left: 40px; }
+.cloud-bottom-left::before { width: 100px; height: 100px; top: -40px; right: 40px; }
+
+.cloud-bottom-right {
+    width: 450px; height: 180px;
+    bottom: -60px;
+    left: -450px;
+    opacity: 1;
+    animation: drift 60s infinite linear;
+    animation-delay: -35s;
+}
+.cloud-bottom-right::after { width: 200px; height: 200px; top: -100px; left: 50px; }
+.cloud-bottom-right::before { width: 180px; height: 180px; top: -80px; right: 50px; }
+
+.cloud-3 {
+    width: 150px; height: 60px;
+    top: 10%;
+    left: -150px;
+    opacity: 0.6;
+    animation: drift 30s infinite linear;
+    animation-delay: -15s;
+}
+.cloud-3::after { width: 80px; height: 80px; top: -40px; left: 20px; }
+.cloud-3::before { width: 60px; height: 60px; top: -30px; right: 20px; }
+
+.cloud-4 {
+    width: 250px; height: 90px;
+    top: 40%;
+    left: -250px;
+    opacity: 0.7;
+    animation: drift 55s infinite linear;
+    animation-delay: -40s;
+}
+.cloud-4::after { width: 120px; height: 120px; top: -60px; left: 40px; }
+.cloud-4::before { width: 90px; height: 90px; top: -40px; right: 40px; }
+
+.cloud-top-right {
+    width: 150px; height: 60px;
+    top: 150px;
+    left: -150px;
+    opacity: 0.6;
+    animation: drift 40s infinite linear;
+    animation-delay: -20s;
+}
+.cloud-top-right::after { width: 80px; height: 80px; top: -40px; left: 20px; }
+.cloud-top-right::before { width: 60px; height: 60px; top: -30px; right: 20px; }
+
+/* Animation Keyframes */
+@keyframes drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(100vw + 500px)); }
+}
+
+/* New Header Styles */
+.hamburger-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.mobile-logo-text {
+    font-size: 2rem;
+    font-weight: 700;
+    color: white;
+    font-family: 'Fredoka', sans-serif;
+    display: none; /* Hidden on desktop */
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+/* Responsive Design */
+@media screen and (max-width: 1024px) {
+    main {
+        flex-direction: column;
+        padding-top: 4rem;
+        gap: 3rem;
+    }
+
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background-color: var(--header-blue);
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    
+    .hamburger-menu {
+        display: block;
+        font-size: 2rem;
+    }
+
+    .mobile-logo-text {
+        display: block;
+    }
+
+    /* We are using side-tab now, so we can hide or modify the old mobile nav behavior if needed, 
+       but for now we will just hide the main-nav on mobile since we have side-tab */
+    .main-nav {
+        display: none; 
+    }
+
+    .logo-container {
+        display: none;
+    }
+
+    .illustration-circle {
+        width: 300px;
+        height: 300px;
+    }
+    
+    .inner-cloud-1 { width: 90px; height: 36px; top: 30px; }
+    .inner-cloud-2 { width: 108px; height: 42px; top: 60px; }
+    
+    .character-container {
+        width: 100px;
+    }
+    
+    .info-title {
+        font-size: 3rem;
+    }
+    
+    .social-sidebar {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .illustration-circle {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .info-card {
+        padding: 1.5rem;
+    }
+    
+    .info-row {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}
